@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Junbo Zheng
+services:
+  kodbox:
+    build: .
+    image: docker-kodbox:latest
+    container_name: kodbox
+    ports:
+      - "${KODBOX_PORT:-8080}:80"
+    environment:
+      KODBOX_ADMIN_USER: ${KODBOX_ADMIN_USER:-admin}
+      KODBOX_ADMIN_PASSWORD: ${KODBOX_ADMIN_PASSWORD:-}
+      KODBOX_DB_TYPE: ${KODBOX_DB_TYPE:-sqlite}
+      KODBOX_DB_HOST: ${KODBOX_DB_HOST:-}
+      KODBOX_DB_NAME: ${KODBOX_DB_NAME:-}
+      KODBOX_DB_USER: ${KODBOX_DB_USER:-}
+      KODBOX_DB_PASSWORD: ${KODBOX_DB_PASSWORD:-}
+    volumes:
+      - ./data:/var/www/html/data
+    restart: unless-stopped
