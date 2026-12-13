@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Junbo Zheng
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit
+.env
+*.pem
+*.key
+
+# kodbox runtime state (bind mount target of compose.yaml)
+data/
+
+# Tarballs written by ./kodbox.sh backup
+backups/
+# AI-skill-generated design specs (docs/superpowers/specs/) — session-local, not project artifacts
+docs/
