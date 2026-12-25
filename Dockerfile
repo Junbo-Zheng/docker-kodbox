@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Junbo Zheng
 
 # The official php image has no Ubuntu variant, so PHP and Apache come from apt.
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ARG KODBOX_VERSION=1.72.03
 ARG KODBOX_SHA256=8d9db34a5957f2e540912e0073bf13679b5e62dd357628ea8c3a1b6a1fb0a76a
