@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Junbo Zheng
+
+name: Kodbox update
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # Monday 08:00 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pin the newest kodbox release
+        id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # An empty version means the Dockerfile is already up to date.
+        run: |
+          version=$(bash check-update.sh)
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+      - name: Build image and run smoke test
+        if: steps.pin.outputs.version != ''
+        run: bash tests/smoke.sh
+      - name: Open pull request
+        if: steps.pin.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pin.outputs.version }}
+        run: |
+          branch="kodbox-${VERSION}"
+          info=$(sed -n '/^# kodbox [0-9]/s/^# //p' Dockerfile)
+
+          # One release gets one pull request; re-running the workflow while it
+          # is open must not fail on the existing branch.
+          if gh pr view "$branch" --json number --jq .number >/dev/null 2>&1; then
+            echo "pull request for ${branch} already exists"
+            exit 0
+          fi
+
+          git checkout -b "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Pin kodbox ${VERSION}"
+          # A closed pull request leaves its branch behind; replace it.
+          git push --force origin "$branch"
+
+          gh pr create \
+            --head "$branch" \
+            --title "Pin kodbox ${VERSION}" \
+            --body "Pins ${info}. The tarball is downloaded by commit and checked against its sha256.
+
+          \`tests/smoke.sh\` passed on the pinned image in the workflow that opened this pull request: build, CLI install, login page, restart with the installed configuration."
