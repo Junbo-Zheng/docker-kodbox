@@ -4,11 +4,11 @@
 # The official php image has no Ubuntu variant, so PHP and Apache come from apt.
 FROM ubuntu:26.04
 
-# kodbox 1.72.03, committed 2026-12-24: 1.72.03 release
+# kodbox 1.72.04, committed 2026-12-25: 1.72.04 release
 # Upstream deletes old release tags; the commit archive outlives them.
-ARG KODBOX_VERSION=1.72.03
-ARG KODBOX_COMMIT=07e1a234c145e31ccd848cfc72fc3809e038efbc
-ARG KODBOX_SHA256=d1641588e85cb565acefc598deb92e663756f0268d78256c68cfe46884fcd6b5
+ARG KODBOX_VERSION=1.72.04
+ARG KODBOX_COMMIT=a0f44eab5b56a634634c84e5287543e24679ae94
+ARG KODBOX_SHA256=93ae55babf414e0795b80cde384a5b3294135e2c6cb50e202216759796dba94e
 
 LABEL org.opencontainers.image.title="docker-kodbox" \
       org.opencontainers.image.description="kodbox web file manager on PHP + Apache" \
